@@ -33,11 +33,6 @@ class DesktopItem(Document):
 				if previous and previous.get("module") and previous.get("label"):
 					delete_folder(previous.get("module"), "Desktop Item", previous.get("label"))
 
-	def on_trash(self):
-		if frappe.conf.developer_mode and not self.custom:
-			if self.module:
-				delete_folder(self.module, "Desktop Item", self.label)
-
 	def after_delete(self):
 		if frappe.conf.developer_mode and self.module and not self.custom:
 			delete_folder(self.module, "Desktop Item", self.label)
